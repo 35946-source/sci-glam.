@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Member Dashboard - Science Glam</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body style="background: #f8f9fa;">
+
+    <nav class="navbar">
+        <div class="logo">SCI-GLAM</div>
+        <div>
+            <span id="display_name" style="margin-right:20px; color:#002366; font-weight:600;"></span>
+            <a href="index.html" class="btn-outline" onclick="localStorage.clear()" style="padding: 5px 15px;">Log Out</a>
+        </div>
+    </nav>
+
+    <div style="max-width: 800px; margin: 50px auto; background: white; padding: 40px; border-radius: 25px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); text-align: center;">
+        <h1 style="color: #002366;">ยินดีต้อนรับคุณ <span id="user_title" style="color:#D4AF37;"></span></h1>
+        <p>ขณะนี้คุณอยู่ในระบบสมาชิกเรียบร้อยแล้ว</p>
+        
+        <div style="margin-top:30px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <a href="biology.html" class="card" style="padding:20px; text-decoration:none;">Biology</a>
+            <a href="chemistry.html" class="card" style="padding:20px; text-decoration:none;">Chemistry</a>
+            <a href="phys.html" class="card" style="padding:20px; text-decoration:none;">Physics</a>
+            <a href="star.html" class="card" style="padding:20px; text-decoration:none;">Physical Science</a>
+        </div>
+    </div>
+
+    <script>
+        // ดึงข้อมูลจาก localStorage มาแสดง
+        const savedName = localStorage.getItem('userName');
+        
+        if(savedName) {
+            document.getElementById('display_name').innerText = "สวัสดีคุณ " + savedName;
+            document.getElementById('user_title').innerText = savedName;
+        } else {
+            // ถ้าไม่มีชื่อ (แอบเข้ามาหน้าดนี้) ให้เด้งกลับหน้าแรก
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>

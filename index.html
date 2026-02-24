@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Learning - High Class Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">SCI-GLAM</div>
+        <ul class="nav-links">
+            <li><a href="#home">หน้าแรก</a></li>
+            <li><a href="#subjects">บทเรียน</a></li>
+            <li><a href="#auth">เข้าสู่ระบบ/สมัครสมาชิก</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="home">
+        <h1>ยกระดับการเรียนรู้สู่อนาคต</h1>
+        <p>สรุปเนื้อหา วิทยาศาสตร์ ม.3 ที่ครบถ้วนและดูดีที่สุด</p>
+    </header>
+
+    <section class="subjects" id="subjects">
+        <h2 class="section-title">เลือกรายวิชา</h2>
+        <div class="grid-container">
+            <a href="biology.html" class="card">
+                <h3>Biology</h3>
+                <p>ระบบร่างกายและพันธุกรรม</p>
+            </a>
+            <a href="chemistry.html" class="card">
+                <h3>Chemistry</h3>
+                <p>พอลิเมอร์และปฏิกิริยาเคมี</p>
+            </a>
+            <a href="physics.html" class="card">
+                <h3>Physics</h3>
+                <p>ไฟฟ้าและพลังงาน</p>
+            </a>
+            <a href="physical.html" class="card">
+                <h3>Physical Science</h3>
+                <p>โลก ดาราศาสตร์ และอวกาศ</p>
+            </a>
+        </div>
+    </section>
+
+    <section class="auth-section" id="auth">
+        <div class="auth-container">
+            <div class="auth-box">
+				<h2>เข้าสู่ระบบ</h2>
+				<input type="text" placeholder="ชื่อผู้ใช้งาน">
+				<input type="password" placeholder="รหัสผ่าน">
+				<button onclick="saveAndGo()" class="btn-secondary" style="width:100%;">login</button>
+            </div>
+            <div class="auth-box">
+                <h2>สมัครสมาชิก</h2>
+				<input type="text" id="reg_name" placeholder="ชื่อ-นามสกุล">
+				<input type="email" id="reg_email" placeholder="อีเมล">
+				<input type="password" placeholder="ตั้งรหัสผ่าน">
+				<button onclick="saveAndGo()" class="btn-secondary" style="width:100%;">Register Now</button>
+            </div>
+        </div>
+    </section>
+	
+<script>
+	function saveAndGo() {
+    // ดึงค่าจากช่องกรอกชื่อ
+    const nameInput = document.getElementById('reg_name').value;
+    const emailInput = document.getElementById('reg_email').value;
+
+    if(nameInput === "") {
+        alert("กรุณากรอกชื่อก่อนนะคะ");
+    } else {
+        // บันทึกลงใน Browser (localStorage)
+        localStorage.setItem('userName', nameInput);
+        localStorage.setItem('userEmail', emailInput);
+        
+        // ลิงก์ไปหน้า Dashboard
+        window.location.href = "dashboard.html";
+    }
+}
+</script>
+
+</body>
+</html>
